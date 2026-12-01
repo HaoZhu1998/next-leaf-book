@@ -11,6 +11,28 @@
   font-weight: 400;
   font-display: swap;
 }
+/* 封面和导航的常用字先到，翻到更多正文时才取完整字库。 */
+@font-face {
+  font-family: LetterHand;
+  src: url("assets/cover-hand.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+20-7E,U+201C-201D,U+3002,U+4E00,U+4E0A-4E0B,U+4E1B,U+4E1D,U+4E2D,U+4E66,U+4E92,U+4F5C,U+4F60,U+505C,U+5199,U+5230,U+52A8,U+52BF,U+5357,U+56DE,U+5B9D,U+5C01,U+5C3C,U+5C81,U+5E26,U+5F00,U+5F55,U+5F90,U+6089,U+6211,U+624B,U+627F,U+6362,U+660A,U+662F,U+6682,U+6708,U+6731,U+76EE,U+76F8,U+7ED9,U+7EE7,U+7EED,U+8005,U+89E3,U+89E6,U+8BC6,U+8BFB,U+8F7B,U+8FD4,U+901A,U+9762,U+9875,U+FF01,U+FF0C;
+}
+@font-face {
+  font-family: LetterSong;
+  src: url("assets/cover-letter-song.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+20-7E,U+B7,U+3002,U+4E00,U+4E0A-4E0B,U+4E0D,U+4E1B,U+4E1D,U+4E2D,U+4E66,U+4E86,U+4E8C,U+4E92,U+4F60,U+505C,U+5199,U+5230,U+52A8,U+52BF,U+5341,U+5357,U+53F7,U+56DE,U+5708,U+591A,U+5929,U+597D,U+5B50,U+5BC4,U+5C01,U+5C3C,U+5C81,U+5E26,U+5F00,U+5F53,U+5F55,U+5F90,U+5F97,U+6089,U+6211,U+624B,U+627F,U+628A,U+65E5,U+660A,U+6682,U+6708,U+6731,U+6765,U+6E05,U+76EE,U+76F8,U+7ED9,U+7EE7,U+7EED,U+7F0E,U+8005,U+89E3,U+89E6,U+8BB0,U+8BC6,U+8BFB,U+8D77,U+8F6E,U+8F7B,U+8FD4,U+8FD9,U+901A,U+90FD,U+9762,U+9875,U+FF01,U+FF0C;
+}
+@font-face {
+  font-family: PhotoNotes;
+  src: url("assets/photo-notes-semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --ivory: #f5e9da;
@@ -924,7 +946,7 @@ dialog::backdrop {
   max-height: 100%;
   overflow: auto;
   padding: 18px;
-  font: 20px/1.65 var(--hand);
+  font: 600 20px/1.65 PhotoNotes, "Songti SC", "Noto Serif CJK SC", serif;
   color: #513b3c;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -2266,8 +2288,8 @@ body.wheel-closeup #book-cat, body.in-driving-seat #book-cat { visibility:hidden
 .mast-nav .music-controls [data-music-play] { border: 1px solid #bc9480; }
 .music-controls button:active { background: #edbd9d24; }
 .music-controls svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.track-pause,.book-music[data-playing="true"] .track-play { display: none; }
-.book-music[data-playing="true"] .track-pause { display: inline; }
+.track-pause,.book-music [data-music-play][aria-label="暂停音乐"] .track-play { display: none; }
+.book-music [data-music-play][aria-label="暂停音乐"] .track-pause { display: inline; }
 .music-status { display: block; text-align: center; color: #e8b9b3; font-size: 11px; }
 @media (max-width:420px) { .mast-nav { gap: 7px; } .book-music summary {width:30px;} .music-player { left: -42px; transform: none; } }
 @media (max-width:340px) { .mast-nav {gap:2px} .imprint {gap:4px;font-size:17px;} }
