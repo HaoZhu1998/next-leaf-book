@@ -13,7 +13,9 @@
   try{
     if(!self.crypto?.subtle)throw Error('https');
     const key=await crypto.subtle.importKey('raw',decode(entry),{name:'AES-GCM'},false,['decrypt']);
-    const meta=await fetch('envelope.json',{cache:'no-store'});if(!meta.ok)throw Error('network');
+    const file=new URL('envelope.json',location.href), version=new URLSearchParams(location.search).get('v');
+    if(/^\d{1,8}$/.test(version||''))file.searchParams.set('v',version);
+    const meta=await fetch(file,{cache:'no-store'});if(!meta.ok)throw Error('network');
     const envelope=await meta.json();
     const zipped=envelope.gzip && typeof DecompressionStream==="function" && typeof Blob.prototype.stream==="function";
     const env=zipped ? envelope.gzip : envelope;
