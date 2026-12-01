@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#241e23"><meta name="description" content="一封可以慢慢翻开的信。"><link rel="icon" href="assets/emblem.png"><title>下一页</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 60% 48%,#48343e,#241e23 66%);color:#f1ded6;font-family:system-ui,"PingFang SC",sans-serif}.slip{max-width:25em;padding:32px}.slip img{width:58px;border-radius:13px}.slip h1{font:normal 34px/1.4 Georgia,"Songti SC",serif;letter-spacing:.12em}.slip p{font-size:14px;color:#cebab6;line-height:1.8}.slip button{font:inherit;background:#e1b3af;color:#35252b;border:0;border-radius:4px;padding:9px 18px}
+</style></head><body><main class="slip"><img src="assets/emblem.png" alt=""><h1>下一页</h1><p id="status" role="status">正在打开信封…</p><button id="retry" type="button" hidden>重新打开</button></main>
+<script>
+(async function(){
+  const message=document.getElementById('status'), button=document.getElementById('retry');
+  button.onclick=()=>location.reload();
+  const entry=new URLSearchParams(location.hash.slice(1)).get('r');
+  if(!entry||!/^[A-Za-z0-9_-]{43}$/.test(entry)){message.textContent='请从寄信人发来的完整阅读链接打开这封信。';return;}
+  function decode(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));}
+  try{
+    if(!self.crypto?.subtle)throw Error('https');
+    const key=await crypto.subtle.importKey('raw',decode(entry),{name:'AES-GCM'},false,['decrypt']);
+    const meta=await fetch('envelope.json',{cache:'no-store'});if(!meta.ok)throw Error('network');
+    const envelope=await meta.json();
+    const zipped=envelope.gzip && typeof DecompressionStream==="function" && typeof Blob.prototype.stream==="function";
+    const env=zipped ? envelope.gzip : envelope;
+    const parts=await Promise.all(env.parts.map(async file=>{
+      const res=await fetch(file);if(!res.ok)throw Error('network');return new Uint8Array(await res.arrayBuffer());
+    }));
+    let data=parts[0];
+    if(parts.length>1){
+      data=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let at=0;
+      for(const part of parts){data.set(part,at);at+=part.length;}
+    }
+    const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(env.iv)},key,data);
+    const html=zipped ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text() : new TextDecoder().decode(bytes);
+    document.open();document.write(html);document.close();
+  }catch(err){message.textContent=err.message==='https'?'请用支持 HTTPS 的系统浏览器打开完整链接。':'信封暂时没有打开。请检查网络，再从完整阅读链接重试。';button.hidden=false;}
+})();
+</script></body></html>

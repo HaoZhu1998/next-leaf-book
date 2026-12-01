@@ -1,0 +1,889 @@
+/* 黑卡纸中央的可动纸机关；相对尺寸只取当前单页。 */
+[data-scrap] {
+  --sc-grain: repeating-linear-gradient(
+    11deg,
+    rgb(91 48 63 / 5%) 0 0.65px,
+    rgb(255 244 224 / 5%) 0.65px 1.3px,
+    transparent 1.3px 3.4px
+  );
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  flex: none;
+  align-self: center;
+  justify-self: center;
+  margin-inline: auto;
+  margin-block: auto;
+  width: min(88%, 326px);
+  height: 236px;
+  max-width: 100%;
+  font: inherit;
+  color: #3f2a33;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@supports (height: 1cqh) {
+  [data-scrap] {
+    width: min(100%, 78cqw, 335px);
+    height: clamp(201px, 46cqh, 286px);
+  }
+}
+[data-scrap] *,
+[data-scrap] *::before,
+[data-scrap] *::after {
+  box-sizing: border-box;
+}
+[data-scrap] button {
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  text-align: center;
+  margin: 0;
+}
+[data-scrap] button[data-mechanism] * {
+  pointer-events: none;
+}
+[data-scrap] button:focus-visible {
+  outline: 2px solid #fff3bd;
+  outline-offset: 3px;
+}
+[data-scrap] .sc-photo {
+  border: 0;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background: #f0dfc7;
+  color: #30272c;
+}
+[data-scrap] .scrap-photo-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #393238;
+}
+[data-scrap] .scrap-photo-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+[data-scrap] .sc-caption {
+  position: absolute;
+  z-index: 5;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  border: 0;
+  border-radius: 2px 1px 3px 1px;
+  background: #edbdc7 var(--sc-grain);
+  padding: 5px 13px;
+  white-space: nowrap;
+  box-shadow: 1px 3px 4px #08060a60;
+  font-size: 12px;
+  line-height: 1.15;
+  color: #4a303b;
+}
+[data-scrap] .sc-dragging,
+[data-scrap] .sc-turn,
+[data-scrap] .sc-fall-handle,
+[data-scrap] .sc-env-seal {
+  touch-action: none;
+}
+
+/* 印在卡面的微缩图从实物模型同一台相机烘焙；三个铆点给立起的模型定位。 */
+.sc-wheel-base {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 77%;
+  width: auto;
+  max-width: 94%;
+  aspect-ratio: 1.08;
+  transform: translateX(-50%) rotate(-2deg);
+  border-radius: 3px 5px 3px 4px;
+  background:
+    var(--sc-grain),
+    linear-gradient(118deg, #bd8b8d, #ebc7b6 38%, #d2a5a5 82%, #a97783);
+  box-shadow:
+    inset 0 0 2px #fff1d5,
+    0 2px 0 #8d626a,
+    1px 4px 8px #10090978;
+}
+.sc-wheel-base::before,
+.sc-wheel-base::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.sc-wheel-base::before {
+  inset: 4%;
+  border: 1px solid #9a6c69;
+  border-radius: 7px 1px;
+  box-shadow: inset 0 0 0 1px #ffe0ba80;
+}
+.sc-wheel-base::after {
+  width: 31%;
+  height: 3%;
+  left: 34.5%;
+  bottom: 8.2%;
+  border-radius: 3px;
+  z-index: 0;
+  background: linear-gradient(#9c6b49, #efd3a5 36%, #84634c);
+  box-shadow: 0 2px 2px #4d34373d;
+}
+.sc-wheel-base [data-wheel-anchor] {
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
+  left: 50%;
+  top: 90%;
+  pointer-events: none;
+}
+.sc-wheel-base [data-wheel-anchor="right"] {
+  left: 86%;
+}
+.sc-wheel-base [data-wheel-anchor="front"] {
+  top: 123.5%;
+}
+.sc-turn {
+  position: absolute;
+  display: block;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.sc-flat-illustration {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  opacity: var(--wheel-print, 1);
+}
+.sc-flat-illustration img {
+  display: block;
+  width: 600%;
+  max-width: none;
+  height: 100%;
+  transform: translateX(var(--wheel-frame, 0%));
+  pointer-events: none;
+}
+.sc-wheel-answer {
+  position: absolute;
+  top: 74%;
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1px;
+}
+.sc-quote {
+  grid-row: 2;
+  color: #ecd1bf;
+  max-width: 95%;
+  font: 400 clamp(11px, 2.95cqw, 15px)/1.4 var(--serif);
+  letter-spacing: .06em;
+  text-align: center;
+  text-wrap: pretty;
+}
+[data-scrap="wheel"] .sc-wheel-step {
+  grid-row: 1;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fae5b7;
+  touch-action: manipulation;
+}
+.sc-wheel-plaque {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .72em;
+  padding: .5em .9em;
+  border: 1px solid transparent;
+  border-radius: .42em .16em;
+  background:
+    linear-gradient(161deg, #644841, #3b2828 48%, #48322f 77%, #574034) padding-box,
+    linear-gradient(130deg, #f2d59a 1%, #ae8051 24%, #775437 46%, #efd095 73%, #a47d52) border-box;
+  box-shadow: 0 1px 0 #522e22, 0 2px 3px #170c0ba6, inset 0 1px 2px #fae2b01c;
+  color: #ffe9bb;
+  font: 500 clamp(13px, 3.55cqw, 16px)/1.1 var(--serif);
+  text-shadow: 0 1px 1px #2a1819;
+  letter-spacing: .13em;
+  white-space: nowrap;
+  transition: filter .2s, transform .2s;
+}
+.sc-wheel-plaque::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid #daae6d59;
+  border-radius: .25em .08em;
+}
+.sc-wheel-etch {
+  display: block;
+  position: relative;
+  width: 1.12em;
+  height: 1.12em;
+  border: 1px solid #e0bb86;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fce1aa 0 13%, transparent 17%),
+    repeating-conic-gradient(from -3deg, #d8ad76 0deg 4deg, transparent 5deg 60deg);
+  box-shadow: inset 0 0 0 1px #876546;
+}
+.sc-wheel-rivet {
+  width: .32em;
+  height: .32em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 26%, #ffe8af, #c29965 49%, #785039 85%);
+  box-shadow: 0 1px 1px #241718;
+}
+@media (hover: hover) {
+  .sc-wheel-step:hover .sc-wheel-plaque { filter: brightness(1.14); }
+}
+.sc-wheel-step:active .sc-wheel-plaque {
+  transform: translateY(1px);
+  filter: brightness(1.12);
+}
+
+/* 四片黑纸在粉红色底卡上各有一条真正的折线。 */
+.sc-flap-mat {
+  position: absolute;
+  inset: 1% 11% 15%;
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  gap: 4.2%;
+  padding: 4%;
+  transform: rotate(-2deg);
+  background:
+    var(--sc-grain), linear-gradient(125deg, #edb5c4, #d995af 75%, #d68caa);
+  border-radius: 4px 8px 4px 6px;
+  box-shadow:
+    1px 2px 0 #a36582,
+    2px 6px 12px #100a126b;
+}
+.sc-flap-mat::before,
+.sc-cascade::before {
+  content: "";
+  position: absolute;
+  top: -3%;
+  left: 17%;
+  width: 21%;
+  height: 9%;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    105deg,
+    #edcf9973 0 1px,
+    #e7c59378 1px 4px
+  );
+  transform: rotate(-8deg);
+  clip-path: polygon(
+    2% 8%,
+    96% 0,
+    99% 20%,
+    95% 34%,
+    100% 50%,
+    96% 79%,
+    100% 94%,
+    3% 98%,
+    0% 82%,
+    3% 62%,
+    0 46%,
+    4% 32%,
+    0 20%
+  );
+}
+.sc-tile {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  perspective: 370px;
+}
+.sc-tile-photo,
+.sc-tile-lid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 5px 3px 2px;
+}
+[data-scrap] .sc-tile-photo {
+  padding: 4% 4% 8%;
+  box-shadow: 0 1px 3px #462e4073;
+  transform: rotate(-0.6deg);
+}
+.sc-tile-lid {
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #e5afba;
+  border: 1px solid #614651;
+  background:
+    var(--sc-grain), linear-gradient(122deg, #40323a, #2e2730 66%, #44323e);
+  box-shadow: 0 2px 2px #5e3e4e91;
+  transform-origin: 50% 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition:
+    transform 0.48s cubic-bezier(0.27, 0.84, 0.3, 1),
+    opacity 0.48s;
+}
+.sc-tile-lid::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: 1px dashed #bb92953a;
+  border-radius: 3px;
+}
+.sc-tile:nth-child(n + 3) .sc-tile-lid {
+  transform-origin: 50% 100%;
+}
+.sc-tile.sc-open .sc-tile-lid {
+  transform: rotateX(87deg);
+  opacity: 0.35;
+}
+.sc-tile:nth-child(n + 3).sc-open .sc-tile-lid {
+  transform: rotateX(-87deg);
+}
+.sc-heart-pin {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: 24%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  filter: drop-shadow(0 2px 1px #62435180);
+}
+.sc-heart-pin span {
+  font:
+    normal 36px/1 Georgia,
+    serif;
+  font-size: clamp(27px, 9.5cqw, 47px);
+  color: #e9a9ba;
+  text-shadow:
+    1px 1px #ffe2d4,
+    -1px -1px #ffcbc6;
+}
+.sc-cherry {
+  position: relative;
+  display: block;
+  width: 42%;
+  height: 55%;
+  background:
+    radial-gradient(
+      ellipse 19% 23% at 29% 73%,
+      #e99088 0 75%,
+      #edc9ac 79% 94%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 20% 24% at 68% 70%,
+      #d87f83 0 75%,
+      #f0c6ac 79% 94%,
+      transparent 100%
+    );
+}
+.sc-cherry::before,
+.sc-cherry::after {
+  content: "";
+  position: absolute;
+  top: 11%;
+  width: 34%;
+  height: 48%;
+  border-top: 2px solid #d5c6aa;
+  border-right: 2px solid #d5c6aa;
+  border-radius: 0 60% 0 10%;
+  transform: rotate(23deg);
+}
+.sc-cherry::before {
+  left: 21%;
+  transform: rotate(32deg) skew(-15deg);
+}
+.sc-cherry::after {
+  left: 46%;
+  transform: rotate(-12deg);
+}
+.sc-gingham {
+  color: #dbaab6;
+  font:
+    bold 39px/1 Georgia,
+    serif;
+  font-size: clamp(27px, 10.4cqw, 50px);
+  background: repeating-conic-gradient(#ebbbbd 0 25%, #b7798a 0 50%) 0 0/6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px #e7cbbf;
+  transform: rotate(6deg);
+}
+.sc-posy {
+  font:
+    normal 39px/1 Georgia,
+    serif;
+  font-size: clamp(28px, 10cqw, 48px);
+  color: #d894a0;
+  text-shadow: 4px 5px #447b72;
+  transform: rotate(-12deg);
+}
+.sc-love {
+  font:
+    italic 600 22px/1 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  color: #d79aa5;
+  transform: rotate(-12deg);
+  border-bottom: 1px solid #c18a95;
+}
+.sc-flap-step {
+  bottom: 1% !important;
+}
+
+/* 瀑布折页向上翻折，下面三层相纸的纸边次第露出。 */
+.sc-cascade {
+  position: absolute;
+  inset: 2% 12% 0%;
+  transform: rotate(-2deg);
+}
+.sc-cascade::before {
+  top: -2%;
+  left: 6%;
+  width: 30%;
+  height: 8%;
+  z-index: 8;
+}
+.sc-cascade-ribbon {
+  position: absolute;
+  left: 35%;
+  width: 30%;
+  inset-block: 0 3%;
+  background: #e0a0b2 var(--sc-grain);
+  box-shadow: 1px 2px 4px #100a155c;
+  border: 1px solid #edc2c9;
+  border-radius: 2px;
+}
+.sc-cascade-pocket {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 84%;
+  overflow: hidden;
+  perspective: 550px;
+  padding: 0 1%;
+}
+[data-scrap] .sc-fall-card {
+  position: absolute;
+  left: 3%;
+  width: 94%;
+  top: calc(4% + var(--sc-pile, 0%));
+  height: 79%;
+  padding: 3% 3% 6%;
+  background:
+    var(--sc-grain), linear-gradient(135deg, #f1dec2, #f2e5cc 72%, #dfc2a7);
+  border: 1px solid #f7ead4;
+  box-shadow:
+    0 2px 0 #a87f75,
+    1px 4px 6px #28131b73;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: center top;
+  transform: perspective(520px) rotateX(var(--sc-fold, 0deg));
+  opacity: var(--sc-card-opacity, 1);
+  transition:
+    transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+    top 0.45s ease,
+    opacity 0.38s;
+}
+.sc-fall-card::after {
+  content: "";
+  position: absolute;
+  bottom: 1.5%;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b08a7b77, transparent);
+}
+.sc-dragging .sc-fall-card {
+  transition: none;
+}
+.sc-fall-handle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: 36%;
+  padding: 5px 11px 6px;
+  background: #eeb7c3 var(--sc-grain);
+  border: 1px solid #f4c6d1;
+  border-radius: 2px 3px 7px 7px;
+  box-shadow: 1px 3px 3px #120c1266;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.sc-fall-handle i {
+  color: #ac667c;
+  font:
+    normal 16px/1 Georgia,
+    serif;
+}
+.sc-fall-handle b,
+.sc-env-seal b {
+  font-size: 11px;
+  font-size: clamp(10px, 2.7cqw, 14px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* 四张小相纸依次升到信封口上方，扇开后每一张都可以触碰。 */
+.sc-envelope {
+  position: absolute;
+  inset: 0 2%;
+  transform: rotate(-2deg);
+  perspective: 650px;
+}
+.sc-env-back,
+.sc-env-front,
+.sc-env-flap,
+.sc-env-liner {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  top: 42%;
+  height: 46%;
+  border-radius: 2px 2px 5px 2px;
+}
+.sc-env-back {
+  z-index: 0;
+  background: var(--sc-grain), linear-gradient(160deg, #edb3c0, #c784a1);
+  box-shadow:
+    0 2px 0 #ac6e87,
+    1px 5px 8px #10091573;
+}
+.sc-env-liner {
+  z-index: 1;
+  top: 42%;
+  height: 26%;
+  background: repeating-linear-gradient(45deg, #dd97a8 0 3px, #efd0c8 3px 6px);
+  clip-path: polygon(0 0, 100% 0, 50% 94%);
+}
+.sc-env-front {
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    var(--sc-grain), linear-gradient(26deg, #df9caf 0 49.6%, #efbac5 50%);
+  clip-path: polygon(0 0, 49.5% 48%, 100% 0, 100% 100%, 0 100%);
+}
+.sc-env-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sc-grain), linear-gradient(155deg, #efbec6, #da99ae);
+  clip-path: polygon(0 100%, 53% 32%, 100% 100%);
+}
+.sc-env-front::after {
+  content: "";
+  position: absolute;
+  inset: 5% 2%;
+  border: 1px dashed #f6d1cc96;
+  border-top: 0;
+  border-radius: 2px;
+}
+.sc-env-postmark {
+  position: absolute;
+  right: 5%;
+  bottom: 12%;
+  width: 17%;
+  height: 31%;
+  display: grid;
+  place-items: center;
+  border: 2px double #9f647b91;
+  border-radius: 50%;
+  color: #a76882;
+  font:
+    italic 16px/1 Georgia,
+    serif;
+  transform: rotate(-13deg);
+}
+.sc-env-flap {
+  z-index: 5;
+  pointer-events: none;
+  background: var(--sc-grain), linear-gradient(159deg, #f1c3cb, #e1a2b7 73%);
+  clip-path: polygon(0 0, 100% 0, 51% 62%, 48% 62%);
+  transform-origin: 50% 0;
+  transition:
+    transform 0.6s cubic-bezier(0.28, 0.8, 0.27, 1),
+    z-index 0s 0.24s;
+  filter: drop-shadow(1px 2px 0 #b37791);
+}
+[data-sc-stage="1"] .sc-env-flap,
+[data-sc-stage="2"] .sc-env-flap {
+  transform: rotateX(164deg);
+  z-index: 1;
+}
+[data-scrap] .sc-env-card {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 44%;
+  width: 27%;
+  height: 49%;
+  padding: 2% 2% 5%;
+  border-radius: 1px;
+  background: var(--sc-grain), #f3e3ca;
+  box-shadow: 0 2px 3px #654c526b;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.75);
+  transition:
+    transform 0.58s cubic-bezier(0.25, 0.82, 0.31, 1.02),
+    left 0.55s ease,
+    top 0.56s ease,
+    opacity 0.3s;
+  transform-origin: 50% 90%;
+}
+.sc-env-card:nth-of-type(1) {
+  --sc-x: 18%;
+  --sc-y: 29%;
+  --sc-tilt: -14deg;
+}
+.sc-env-card:nth-of-type(2) {
+  --sc-x: 38%;
+  --sc-y: 18%;
+  --sc-tilt: -6deg;
+}
+.sc-env-card:nth-of-type(3) {
+  --sc-x: 60%;
+  --sc-y: 17%;
+  --sc-tilt: 6deg;
+}
+.sc-env-card:nth-of-type(4) {
+  --sc-x: 81%;
+  --sc-y: 27%;
+  --sc-tilt: 13deg;
+}
+[data-sc-stage="1"] .sc-env-card {
+  opacity: 1;
+  top: 35%;
+  transform: translateX(-50%) scale(0.72) rotate(var(--sc-tilt));
+}
+[data-sc-stage="2"] .sc-env-card {
+  opacity: 1;
+  left: var(--sc-x);
+  top: var(--sc-y);
+  transform: translateX(-50%) rotate(var(--sc-tilt));
+}
+.sc-env-seal {
+  position: absolute;
+  z-index: 7;
+  top: 66%;
+  left: 50%;
+  transform: translate(-50%, -10%) rotate(2deg);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 31px;
+  white-space: nowrap;
+  padding: 4px 9px;
+  background: #eebbc8 var(--sc-grain);
+  border: 1px solid #f3ccd0;
+  border-radius: 3px 5px 4px 2px;
+  box-shadow:
+    0 1px 0 #bb7e93,
+    1px 3px 4px #985d7055;
+}
+.sc-env-seal i {
+  color: #a55879;
+  font:
+    normal 20px/0.8 Georgia,
+    serif;
+}
+
+/* 翻起日历，二十号的手画圆圈跟着纸页转过去。 */
+.sc-calendar {
+  position: absolute;
+  inset: 2% 12% 3%;
+  transform: rotate(-3deg);
+  perspective: 590px;
+}
+.sc-days-behind,
+.sc-date-page,
+.sc-date-note {
+  position: absolute;
+  inset: 2% 0 1%;
+  width: 100%;
+  height: 97%;
+  border-radius: 2px 4px 5px 3px;
+}
+.sc-days-behind {
+  background: #c38f96 var(--sc-grain);
+  transform: translate(3px, 4px) rotate(1.5deg);
+  box-shadow:
+    0 2px 0 #b88894,
+    0 4px 0 #e2c1af,
+    1px 6px 8px #09060d88;
+}
+.sc-date-page,
+.sc-date-note {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ecd5bd;
+  padding: 5% 8% 4%;
+  line-height: 1.2;
+  background:
+    var(--sc-grain), linear-gradient(145deg, #f1dfc9, #eed8bc 75%, #e5c5ac);
+  color: #684853 !important;
+}
+.sc-date-page {
+  z-index: 2;
+  transform-origin: 50% 1%;
+  transition:
+    transform 0.56s cubic-bezier(0.27, 0.85, 0.35, 1),
+    opacity 0.5s;
+  backface-visibility: hidden;
+}
+.sc-cal-top {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #c19497;
+  padding: 0 1% 3%;
+  margin-bottom: 4%;
+}
+.sc-cal-top i {
+  font:
+    italic 16px/1 Georgia,
+    serif;
+  color: #9f637d;
+}
+.sc-cal-top b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+.sc-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  align-items: center;
+  justify-items: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  column-gap: 1%;
+  row-gap: 1.1%;
+}
+.sc-cal-grid i {
+  position: relative;
+  line-height: 1.12;
+  font:
+    normal 13px/1.1 Georgia,
+    serif;
+}
+.sc-cal-grid .sc-weekday {
+  font: inherit;
+  font-size: 10px;
+  color: #9f7b82;
+}
+.sc-cal-grid .sc-date20 {
+  color: #9a4767;
+  font-weight: bold;
+}
+.sc-date20::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: -25%;
+  width: 150%;
+  height: 135%;
+  border: 2px solid #c56e88;
+  border-radius: 53% 44% 51% 49%;
+  transform: rotate(-14deg);
+}
+.sc-date-page small,
+.sc-date-note small {
+  display: block;
+  align-self: flex-end;
+  margin-top: 4%;
+  color: #8e6571;
+  font-size: 10px;
+  line-height: 1.05;
+}
+.sc-binding {
+  z-index: 4;
+  position: absolute;
+  top: -0.5%;
+  width: 5px;
+  height: 11%;
+  background: linear-gradient(90deg, #695845, #e7c788, #695540);
+  border-radius: 4px;
+  box-shadow: 0 1px 1px #6a4e46;
+}
+.sc-binding-l {
+  left: 18%;
+}
+.sc-binding-r {
+  right: 18%;
+}
+.sc-date-note {
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  gap: 9%;
+  background:
+    var(--sc-grain),
+    repeating-linear-gradient(0deg, #f1d3c5 0 21px, #dabbaf 21px 22px);
+}
+.sc-date-note > span:nth-child(2) {
+  font-size: 14px;
+  font-size: clamp(12px, 3.5cqw, 17px);
+  line-height: 1.6;
+}
+.sc-note-date {
+  font:
+    italic 17px/1.2 Georgia,
+    serif;
+  color: #a36279;
+  border-bottom: 1px solid #d29ca7;
+}
+.sc-open-date .sc-date-page {
+  transform: rotateX(93deg);
+  opacity: 0.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scrap] *,
+  [data-scrap] *::after,
+  [data-scrap] *::before {
+    transition-duration: 0.01ms !important;
+  }
+}

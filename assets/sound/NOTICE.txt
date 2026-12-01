@@ -1,0 +1,44 @@
+手作黑本子 · 录音来源
+
+原始音源均以 Creative Commons CC0 1.0 Universal 提供。
+https://creativecommons.org/publicdomain/zero/1.0/
+
+page — Page Turn 01，LilMati
+https://freesound.org/people/LilMati/sounds/397548/
+
+pageAlt — Page Turn - 30，SpaceJoe
+https://freesound.org/people/SpaceJoe/sounds/484950/
+
+pencil / pencilAlt — Pencil Scratch 1，Ashe Kirk / Owlish Media（Freesound：OwlStorm）
+https://freesound.org/people/OwlStorm/sounds/320151/
+
+ribbon — Clothes Rustling Movement 13_22，Joao_Janz
+https://freesound.org/people/Joao_Janz/sounds/493505/
+
+cat — Cat_Meow，Countrygirls13
+https://freesound.org/people/Countrygirls13/sounds/763906/
+
+coverOpen / coverClose — BookOpen、BookClose，50 RPG sound effects，Kenney.nl
+https://opengameart.org/content/50-rpg-sound-effects
+https://kenney.nl/
+
+本页使用原录音的片段，制作为单声道，做过均衡、音量整理、短淡入淡出和 MP3 压缩。
+
+手作机关和驾驶座音效
+
+拟音来源
+Kenney（Kenney Vleugels），RPG Audio。原作者在配套 license.txt 中标明 Creative Commons CC0。使用 doorOpen_1.ogg、doorClose_1.ogg、creak3.ogg、metalLatch.ogg、metalClick.ogg、beltHandle1.ogg。
+https://kenney.nl/assets/rpg-audio
+https://opengameart.org/content/50-rpg-sound-effects
+作者上传的原包： https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip
+
+Kenney，Impact Sounds，Creative Commons CC0。使用 impactWood_light_001.ogg。
+https://kenney.nl/assets/impact-sounds
+该音频的分发镜像：
+https://github.com/Mcamento8/open-game-sfx-index/blob/34bbe8b525b5ceff3804915ea745532af11f6055/audio/impact-sounds/impactWood_light_001.ogg
+
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+本次剪辑与合成
+wheelTick 为木质敲击经剪切、变速并叠加短暂的弹舌回声。hinge 取用短木轴声及扣件。doorOpen、doorClose 分别叠加车门胶条、锁止和车厢低频共振。shift、buckle 取用扣件和卡舌短声。brake 由滤波噪声和衰减谐波原创建模。全部声音经过单声道处理、淡入淡出和留白，再合并编码。

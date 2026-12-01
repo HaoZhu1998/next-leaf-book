@@ -1,0 +1,24 @@
+离线摄像互动 · 第三方组件
+
+Google MediaPipe Tasks Vision 1.2.3
+项目 https://github.com/google-ai-edge/mediapipe
+发行 https://www.npmjs.com/package/@mediapipe/tasks-vision/v/1.2.3
+本应用按原样分发 vision_bundle.js、vision_wasm_internal.js 和 vision_wasm_internal.wasm。
+版权归 Google LLC / The MediaPipe Authors 及各贡献者；采用 Apache License 2.0。
+
+Google MediaPipe Hand Landmarker（FP16，发布版本 1）
+模型 https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+模型卡 https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full
+Google MediaPipe Face Landmarker（FP16，发布版本 1）
+模型 https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+模型卡 https://huggingface.co/litert-community/MediaPipe-FaceLandmarker
+模型卡标明 Apache License 2.0；两份模型归 Google 及贡献者所有，二进制内容未经修改。
+
+Apache License 2.0 全文随包提供于 vendor/LICENSE-Apache-2.0.txt。
+Git 源码中的 tools/vision-assets.lock.json 记录了离线分发文件的校验值。
+
+Fingerpose 0.1.0 · © 2020 Andreas Schallwig，MIT 许可。
+上游源码 https://github.com/andypotato/fingerpose/tree/769bd56e2e7c36e64a60150ef5992c12b275e67e
+npm 发行 https://www.npmjs.com/package/fingerpose/v/0.1.0
+本应用原样分发 npm 中的 dist/fingerpose.js（本地名 vendor/fingerpose-0.1.0.js）。许可证全文见 vendor/LICENSE-fingerpose-MIT.txt。
+Fingerpose 根据关键点计算各指弯曲与朝向。交叉指心、双手心及画笔等交互的几何判断由本应用实现。

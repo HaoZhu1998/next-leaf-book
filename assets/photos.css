@@ -1,0 +1,230 @@
+/* 两种立体照片机关以截面的纸面坐标投影；翻页副本会一同带走当下的几何形状。 */
+.pop-scene{
+  --pop-scale: .97;
+  --pop-w:109px;
+  --pop-h:72px;
+  position:absolute;
+  left:50%;top:50%;
+  width:320px;height:242px;
+  transform:translate(-50%,-50%) scale(var(--pop-scale));
+  transform-origin:center;
+  text-align:center;
+  pointer-events:none;
+}
+.pop-scene.pop-stair{--pop-w:137px;--pop-h:94px}
+.pop-scene .pop-mount{
+  position:absolute;
+  inset:16px 24px 39px;
+  background: var(--sc-grain),repeating-linear-gradient(86deg,#ffffff02 0 .8px,transparent .8px 2.5px),linear-gradient(133deg,#cea3aa,#bd8c9a 39%,#ce9cab 67%,#ad818e);
+  border:1px solid #e9c6b7;
+  border-radius:3px 5px 3px 4px;
+  box-shadow:inset 0 0 0 2px #d6ada7,inset 0 0 0 3px #9d726b, 0 2px 0 #9b706b,0 4px 1px #8c6562,1px 7px 8px #2112147a;
+  transform:rotate(-1deg);
+}
+.pop-scene .pop-mount::after{
+  content:"";position:absolute;inset:7px;border:1px dashed #edd1b68c;
+  box-shadow:inset 0 0 0 2px #b98d8677;
+  border-radius:2px 9px 2px 9px;
+}
+.pop-mount>i{
+  position:absolute; width:10px;height:10px;
+  border:1px solid #f2d8a5;
+  transform:rotate(45deg);
+  background:radial-gradient(ellipse at 45% 30%,#f7e5bb 0 9%,#bb9867 18%,#906f57 72%,#d3ac80 74%);
+  box-shadow:0 1px 1px #513237;
+}
+.pop-mount>i:nth-child(1){left:1px;top:1px}
+.pop-mount>i:nth-child(2){right:1px;top:1px}
+.pop-mount>i:nth-child(3){left:1px;bottom:1px}
+.pop-mount>i:nth-child(4){right:1px;bottom:1px}
+.pop-scene .pop-item{
+  position:absolute;inset:0;
+  width:320px;height:242px;
+  perspective:none;
+  pointer-events:none;
+}
+.pop-scene .pop-plane,.pop-scene .pop-picture,.pop-scene .pop-lid{
+  position:absolute;
+  display:block;
+  inset:auto;
+  left:0;top:0;
+  width:100px;height:100px;
+  margin:0;
+  transform-origin:0 0;
+  backface-visibility:visible;-webkit-backface-visibility:visible;
+  transition:none;
+  pointer-events:none;
+}
+.pop-scene .pop-shadow{
+  background:#4a2934;
+  border-radius:3px;
+  z-index:0;
+}
+.pop-scene .pop-brace,.pop-scene .pop-backbrace{
+  z-index:2;
+  clip-path:polygon(0 0,100% 100%,0 100%);
+  background:
+    repeating-linear-gradient(77deg,#693a42 0 1px,transparent 1px 8px),
+    linear-gradient(120deg,#6c4344,#c18c77 42%,#e3be91 50%,#af7b6d 52%,#794650);
+  border:1px solid #986d5b;
+}
+.pop-scene .pop-backbrace{
+  background:linear-gradient(134deg,#704851,#d0a68b 46%,#a3766d 52%,#76494e);
+}
+.pop-scene .pop-step-front,.pop-scene .pop-step-top{
+  z-index:3;
+  background:repeating-linear-gradient(93deg,#ffe0bd35 0 1px,transparent 1px 9px),linear-gradient(#c98e8b,#a76d73);
+  border-block:1px solid #a47764;
+}
+.pop-scene .pop-step-top{background:linear-gradient(94deg,#e0b29a,#e6bda7 46%,#ca978d)}
+.pop-scene .pop-edge,.pop-scene .pop-sidewall{
+  background:repeating-linear-gradient(#a98365 0 16%, #f0dcc0 18% 39%,#b09883 45% 60%,#f4e2cb 66% 88%,#ba9c80);
+  z-index:4;
+}
+.pop-scene .pop-sidewall{background:linear-gradient(65deg,#9b7b68,#dac3a9 70%,#b9a089)}
+[data-scrap] .pop-scene .pop-picture{
+  width:var(--pop-w);height:var(--pop-h);
+  display:block;
+  padding:3.5px 3.5px 8px;
+  border:1px solid #e6ceaa;
+  border-radius:2px 3px 2px 3px;
+  background:var(--sc-grain),linear-gradient(148deg,#ffefd6,#e6d2af 58%,#d9b99c);
+  box-shadow:inset 0 0 0 1px #ffecd3,0 1px 1px #4b332c77;
+  z-index:5;
+  opacity:1;
+}
+.pop-scene .pop-picture .scrap-photo-art{
+  display:block;border:1px solid #8e78654d;
+  border-radius:1px;
+  background:#d7c5ad;
+}
+.pop-scene .scrap-photo-art img[alt$="的插画相纸"]{object-fit:cover}
+.pop-picture .scrap-photo-art::after{
+  content:"";
+  position:absolute; inset:0;pointer-events:none;
+  opacity:var(--pop-sheen,.15);
+  background:linear-gradient(122deg,#fff3dd,transparent 36%,transparent 64%,#f4d7ca80 71%,transparent 77%);
+}
+.pop-scene .pop-picture::after {
+  content:"";position:absolute;top:auto;bottom:3px;left:43%;right:43%;height:1px;
+  background:linear-gradient(90deg,transparent,#ad8967 35% 65%,transparent);
+  opacity:.8;
+}
+.pop-scene .pop-item .pop-lid{
+  width:var(--pop-w);height:var(--pop-h);
+  display:grid;place-items:center;
+  border:1px solid #896d63;border-radius:3px 5px 3px 3px;
+  background:
+    repeating-linear-gradient(30deg,#d3ada107 0 .6px,transparent .9px 3.2px),
+    var(--sc-grain),linear-gradient(140deg,#564048,#362b33 48%,#3b2b35 82%,#483840);
+  box-shadow:inset 0 0 0 2px #514247,0 1px 1px #411f2a80;
+  opacity:1;
+  touch-action:none;
+}
+.pop-scene .pop-lid::after{
+  inset:4px;
+  border:1px dashed #c99d8170;
+  border-radius:2px 6px 2px 6px;
+}
+.pop-scene .pop-lid::before{
+  content:"";position:absolute;left:40%;right:40%;bottom:2px;
+  height:1px;background:linear-gradient(90deg,transparent,#e2b58e 22% 78%,transparent);
+}
+.pop-scene .pop-lid.pop-reverse{
+  background:repeating-linear-gradient(126deg,#c99c8333 0 1px,transparent 1px 5px),linear-gradient(125deg,#634c4c,#876864,#63484e);
+}
+.pop-scene .pop-lid.pop-reverse>*{visibility:hidden}
+.pop-scene .pop-lid .sc-cherry{width:39%;height:64%}
+.pop-scene .pop-lid .sc-posy,.pop-scene .pop-lid .sc-gingham{font-size:35px}
+.pop-scene .pop-lid .sc-love{font-size:23px}
+[data-scrap] .pop-hinge-pull{
+  position:absolute;
+  width:34px;height:17px;
+  transform:translate(-50%,-50%);
+  padding:0;
+  display:grid;place-items:center;
+  z-index:8; color:#6e4841;
+  background:transparent;border:0;
+  touch-action:none;
+}
+.pop-hinge-pull i{
+  display:block;width:26px;height:6px;border-radius:4px 4px 3px 3px;
+  border:1px solid #9a7758;
+  background:linear-gradient(#916750,#e3c89e 30%,#e8c29a 52%,#a37b5f 77%,#735241);
+  box-shadow:0 1px 1px #38232994;
+}
+.pop-hinge-pull i::after{
+  content:"";display:block;width:11px;height:4px;margin:0 auto;
+  border-inline:1px solid #a47b5c;
+}
+.pop-scene .pop-heart{
+  left:158px;top:124px;
+  width:32px;height:32px;z-index:15;
+  transform:translate(-50%,-50%);pointer-events:auto;
+  filter:drop-shadow(1px 2px 2px #613d4577);
+}
+.pop-heart i{
+  display:grid;place-items:center;
+  width:17px;height:17px;border-radius:50%;
+  border:1px solid #d7ba8f;
+  background:radial-gradient(ellipse at 35% 25%,#8a5c5e,#70454c 55%,#593741);
+  box-shadow:inset 0 0 0 1px #7e5c54,0 1px 1px #825c56;
+}
+.pop-heart i::after{
+  content:"♥";color:#efd2a1;font:12px/1 Georgia,serif;
+  text-shadow:0 1px 1px #5b3e3c;
+}
+.pop-stair .pop-mount{
+  inset:35px 54px 45px;
+  border-radius:3px;
+  background:
+    repeating-linear-gradient(55deg,#e3b2a512 0 1px,transparent 1px 3px),
+    linear-gradient(130deg,#b48692,#bd929a 36%,#a77c84 86%);
+  transform:rotate(-2deg);
+}
+.pop-stair .pop-mount::before{
+  content:"";position:absolute;left:45%;width:10%;top:-7px;bottom:-18px;
+  background:repeating-linear-gradient(90deg,#8b555f 0 1px,transparent 1px 3px),linear-gradient(90deg,#a66779,#d59aaa 52%,#a9687c);
+  border:1px solid #d39ba4;
+  box-shadow:1px 1px 1px #76535e77;
+}
+.pop-stair .pop-riser{
+  background:repeating-linear-gradient(0deg,transparent 0 7px,#995b6577 7px 8px),linear-gradient(90deg,#916670,#b37b89 17%,#d49ca4 49%,#a36d7a 97%);
+  border-inline:2px solid #d0a181;
+  box-shadow:1px 2px 3px #39232d3b;
+}
+[data-scrap] .pop-scene .pop-handle{
+  position:absolute;z-index:20;pointer-events:auto;
+  left:50%;top:210px;bottom:auto;
+  min-width:100px;width:auto;min-height:32px;margin:0;
+  transform:translate(-50%,var(--pop-pull,0px));
+  display:grid;place-items:center;
+  padding:0 9px;border:0;border-radius:4px;
+  background:transparent;box-shadow:none;
+  touch-action:none;
+}
+.pop-plaque{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  padding:4.5px 10px;gap:7px;
+  border:1px solid transparent;border-radius:6px 2px;
+  background:
+    linear-gradient(145deg,#704f4c,#493237 49%,#54393d 83%,#644646) padding-box,
+    linear-gradient(115deg,#e9c891,#a47d59 26%,#d5b181 62%,#907351) border-box;
+  color:#f6dfb5;box-shadow:0 2px 0 #60463d,0 3px 4px #27191e69;
+}
+.pop-plaque::before{
+  content:"";position:absolute;inset:2px;border:1px solid #d2a98266;
+  border-radius:3px 1px;pointer-events:none;
+}
+[data-scrap] .pop-plaque b{font:500 13px/1.1 var(--serif);letter-spacing:.09em;white-space:nowrap}
+.pop-plaque .pop-rivet{
+  display:block;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffeac6,#c49d71 53%,#8c664c 82%);
+  box-shadow:0 1px 1px #3e2727;
+}
+.pop-plaque .pop-chevron{
+  display:block;width:5px;height:5px;border:solid #d9bc8f;border-width:0 1px 1px 0;
+  transform:rotate(45deg);
+}
+.pop-plaque .pop-chevron.up{transform:rotate(225deg)}
+.pop-handle:active .pop-plaque{filter:brightness(1.14)}
