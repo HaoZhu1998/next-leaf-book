@@ -1152,7 +1152,11 @@ main {
   box-shadow: 1px 2px 0 #4b3c33, 2px 4px 0 #282120, 2px 6px 0 #44382e, 3px 8px 1px #201c19;
 }
 .opening #right-paper-stock::after, .reading #right-paper-stock::after {
-  background: #2c2422 url("assets/stock-right.webp") center / 100% 100% no-repeat;
+  background-color: #2c2422;
+  background-image: url("assets/stock-right.webp"), var(--paper-preview);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 .binding,
 #flipbook {
